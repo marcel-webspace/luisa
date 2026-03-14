@@ -2,150 +2,305 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Hey Luisa ☕</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   :root {
-    --bg: #050505; --card: #111111; --text: #ffffff;
-    --text-dim: #888888; --border: #222222;
+    --bg: #fafaf8;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --text-soft: #6b6b6b;
+    --accent: #1a1a1a;
+    --border: #eaeaea;
+    --glow: #f0eee8;
+    --yes-bg: #f0faf0;
+    --yes-border: #b8e6b8;
+    --yes-text: #2d7a2d;
+    --dodge-bg: #fff5f5;
+    --dodge-border: #f0c0c0;
   }
+
   body {
-    font-family: 'DM Sans', sans-serif; background: var(--bg);
-    color: var(--text); min-height: 100dvh;
-    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-  body::before {
-    content: ''; position: fixed; inset: 0; opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 128px; pointer-events: none; z-index: 999;
+
+  /* Soft background shapes */
+  .bg-shape {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
   }
-  .glow-orb {
-    position: fixed; width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
-    top: -150px; right: -150px; pointer-events: none; z-index: 0;
-    animation: drift 14s ease-in-out infinite;
+  .bg-shape.a {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #fef3c7 0%, transparent 70%);
+    top: -80px; right: -80px;
+    animation: float1 16s ease-in-out infinite;
   }
-  @keyframes drift { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(-50px,40px); } }
+  .bg-shape.b {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #dbeafe 0%, transparent 70%);
+    bottom: -60px; left: -60px;
+    animation: float2 18s ease-in-out infinite;
+  }
+
+  @keyframes float1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px,20px); } }
+  @keyframes float2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,-25px); } }
+
   .container {
-    max-width: 520px; margin: 0 auto; padding: 2rem 1.5rem;
-    position: relative; z-index: 1; min-height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative; z-index: 1;
+    min-height: 100dvh;
     display: flex; flex-direction: column; justify-content: center;
   }
-  .screen { display: none; animation: fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+  /* Screens */
+  .screen { display: none; animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
   .screen.active { display: block; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; line-height: 1.3; margin-bottom: 1.5rem; }
-  .intro-text { font-size: 1.05rem; line-height: 1.75; color: var(--text-dim); font-weight: 300; margin-bottom: 2.5rem; }
-  .intro-text .hl { color: #fff; font-weight: 400; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Intro */
+  .wave { font-size: 2.5rem; margin-bottom: 1rem; display: inline-block; animation: waveHand 2.5s ease-in-out infinite; }
+  @keyframes waveHand {
+    0%,100% { transform: rotate(0deg); }
+    15% { transform: rotate(14deg); }
+    30% { transform: rotate(-8deg); }
+    45% { transform: rotate(14deg); }
+    60% { transform: rotate(-4deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  h1 {
+    font-size: 1.9rem; font-weight: 800;
+    line-height: 1.25; margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .intro-text {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--text-soft); font-weight: 400;
+    margin-bottom: 2.5rem;
+  }
+  .intro-text strong { color: var(--text); font-weight: 600; }
+
+  /* Start Button */
   .btn-start {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: transparent; border: 1px solid #fff; color: #fff;
-    padding: 0.9rem 2rem; font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
-    font-weight: 500; cursor: pointer; letter-spacing: 0.05em;
-    transition: all 0.3s ease; position: relative; overflow: hidden;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--accent); color: #fff;
+    border: none; padding: 1rem 2rem;
+    font-size: 1rem; font-family: 'Outfit', sans-serif;
+    font-weight: 600; cursor: pointer;
+    border-radius: 60px; letter-spacing: 0.01em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
   }
-  .btn-start::before {
-    content: ''; position: absolute; inset: 0; background: #fff;
-    transform: scaleX(0); transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); z-index: 0;
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .btn-start:active { transform: scale(0.97); }
+  .btn-start .arrow { transition: transform 0.3s; }
+  .btn-start:hover .arrow { transform: translateX(3px); }
+
+  /* Progress */
+  .progress { display: flex; gap: 0.4rem; margin-bottom: 2rem; }
+  .dot {
+    height: 4px; border-radius: 4px;
+    background: var(--border);
+    transition: all 0.5s ease;
+    flex: 1;
   }
-  .btn-start:hover::before { transform: scaleX(1); }
-  .btn-start:hover { color: #000; }
-  .btn-start span { position: relative; z-index: 1; }
-  .btn-start .arrow { position: relative; z-index: 1; transition: transform 0.3s ease; }
-  .btn-start:hover .arrow { transform: translateX(4px); }
-  .question-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-dim); margin-bottom: 0.75rem; font-weight: 500; }
-  .question-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: 2rem; line-height: 1.4; }
-  .question-title .sub { color: var(--text-dim); font-size: 0.85em; }
-  .options { display: flex; flex-direction: column; gap: 0.75rem; position: relative; overflow: visible; }
+  .dot.done { background: var(--accent); }
+  .dot.current { background: var(--accent); }
+
+  /* Question */
+  .question-label {
+    font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.15em; color: var(--text-soft);
+    margin-bottom: 0.6rem; font-weight: 600;
+  }
+
+  .question-title {
+    font-size: 1.45rem; font-weight: 700;
+    margin-bottom: 1.75rem; line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .question-title .sub {
+    display: block; margin-top: 0.4rem;
+    color: var(--text-soft); font-size: 0.88rem; font-weight: 400;
+  }
+
+  /* Options */
+  .options {
+    display: flex; flex-direction: column;
+    gap: 0.7rem; position: relative; overflow: visible;
+  }
+
   .option-btn {
-    display: flex; align-items: center; gap: 1rem;
-    background: var(--card); border: 1px solid var(--border); color: var(--text);
-    padding: 1.1rem 1.5rem; font-size: 1rem; font-family: 'DM Sans', sans-serif;
-    font-weight: 400; cursor: pointer; transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+    display: flex; align-items: center; gap: 0.9rem;
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--text); padding: 1.1rem 1.3rem;
+    font-size: 1rem; font-family: 'Outfit', sans-serif;
+    font-weight: 500; cursor: pointer;
+    border-radius: 16px;
+    transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
     width: 100%; text-align: left; position: relative;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
-  .option-btn .emoji { font-size: 1.3rem; flex-shrink: 0; }
-  .option-btn:not(.dodge-btn):hover { border-color: #fff; background: #1a1a1a; transform: translateX(6px); }
-  .option-btn:not(.dodge-btn):active { transform: translateX(6px) scale(0.98); }
-  .dodge-btn { transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.2s ease; user-select: none; will-change: transform; }
+  .option-btn .emoji { font-size: 1.4rem; flex-shrink: 0; }
+
+  .option-btn.yes-btn:hover {
+    border-color: var(--yes-border);
+    background: var(--yes-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+  .option-btn.yes-btn:active { transform: scale(0.97); }
+
+  .option-btn.neutral-btn:hover {
+    border-color: #ccc;
+    background: #f8f8f8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  }
+
+  /* Dodge */
+  .dodge-btn {
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s, background 0.2s;
+    user-select: none; will-change: transform;
+    border-color: var(--dodge-border);
+    background: var(--dodge-bg);
+  }
+
+  /* Nope toast */
   .nope-toast {
-    position: fixed; top: 50%; left: 50%;
+    position: fixed; top: 45%; left: 50%;
     transform: translate(-50%,-50%) scale(0.7);
-    background: #111; border: 1px solid #fff; color: #fff;
-    padding: 0.75rem 1.8rem; font-family: 'Playfair Display', serif;
-    font-size: 1.05rem; opacity: 0; pointer-events: none; z-index: 100;
-    transition: all 0.35s cubic-bezier(0.22,1,0.36,1); white-space: nowrap;
+    background: #fff; border: 2px solid var(--accent);
+    color: var(--text); padding: 0.8rem 1.6rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    border-radius: 16px;
+    opacity: 0; pointer-events: none; z-index: 100;
+    transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+    white-space: nowrap;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
   }
   .nope-toast.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+  /* Text input */
   .text-input-wrap { display: none; margin-top: 1rem; animation: fadeUp 0.4s ease forwards; }
   .text-input-wrap.visible { display: block; }
+
   .text-input {
-    width: 100%; background: var(--card); border: 1px solid var(--border);
-    color: #fff; padding: 1rem 1.25rem; font-size: 1rem;
-    font-family: 'DM Sans', sans-serif; outline: none;
-    transition: border-color 0.3s ease; margin-bottom: 0.5rem;
+    width: 100%; background: #fff;
+    border: 2px solid var(--border);
+    color: var(--text); padding: 1rem 1.2rem;
+    font-size: 1rem; font-family: 'Outfit', sans-serif;
+    outline: none; border-radius: 14px;
+    transition: border-color 0.3s;
   }
-  .text-input:focus { border-color: #fff; }
-  .text-input::placeholder { color: #555; font-weight: 300; }
+  .text-input:focus { border-color: var(--accent); }
+  .text-input::placeholder { color: #bbb; font-weight: 300; }
+
   .btn-next {
-    margin-top: 0.75rem; background: #fff; border: none; color: #000;
-    padding: 0.85rem 2rem; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
-    font-weight: 500; cursor: pointer; letter-spacing: 0.05em;
-    transition: all 0.3s ease; opacity: 0.3; pointer-events: none;
+    margin-top: 0.75rem;
+    background: var(--accent); color: #fff;
+    border: none; padding: 0.85rem 2rem;
+    font-size: 0.95rem; font-family: 'Outfit', sans-serif;
+    font-weight: 600; cursor: pointer;
+    border-radius: 60px; letter-spacing: 0.01em;
+    transition: all 0.3s ease;
+    opacity: 0.25; pointer-events: none;
   }
   .btn-next.enabled { opacity: 1; pointer-events: all; }
-  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,255,255,0.1); }
-  .progress { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
-  .dot { width: 32px; height: 3px; background: var(--border); transition: all 0.5s ease; }
-  .dot.done { background: #fff; }
-  .dot.current { background: #fff; width: 48px; }
-  .finale-emoji { font-size: 3rem; margin-bottom: 1.5rem; display: inline-block; animation: celebrate 1s ease-out; }
-  @keyframes celebrate { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 50% { transform: scale(1.3) rotate(5deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
-  .finale-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; line-height: 1.35; }
-  .finale-text { color: var(--text-dim); font-weight: 300; line-height: 1.7; font-size: 1.05rem; margin-bottom: 2rem; }
-  .summary-card { background: var(--card); border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 2rem; }
-  .summary-item { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; }
-  .summary-item:not(:last-child) { border-bottom: 1px solid var(--border); }
-  .summary-key { color: var(--text-dim); font-size: 0.85rem; font-weight: 300; }
-  .summary-val { color: #fff; font-weight: 500; font-size: 0.95rem; text-align: right; max-width: 60%; }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+  /* Alt time */
   .alt-time-section { display: none; margin-top: 1.25rem; animation: fadeUp 0.4s ease forwards; }
   .alt-time-section.visible { display: block; }
-  .alt-time-label { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 300; }
-  .whatsapp-status {
-    margin-top: 1rem; padding: 0.8rem 1.2rem; background: var(--card);
-    border: 1px solid var(--border); font-size: 0.85rem; color: var(--text-dim);
-    display: none; animation: fadeUp 0.4s ease forwards;
+  .alt-time-label { color: var(--text-soft); font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 400; }
+
+  /* Finale */
+  .finale-emoji { font-size: 3.5rem; margin-bottom: 1.25rem; display: inline-block; animation: pop 0.8s cubic-bezier(0.22,1,0.36,1); }
+  @keyframes pop { 0% { transform: scale(0) rotate(-15deg); opacity: 0; } 50% { transform: scale(1.2) rotate(3deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+
+  .finale-title {
+    font-size: 1.5rem; font-weight: 700;
+    margin-bottom: 0.75rem; line-height: 1.3;
   }
-  .whatsapp-status.show { display: block; }
-  .whatsapp-status.success { border-color: #2d5a3d; color: #7ecba1; }
-  .whatsapp-status.error { border-color: #5a2d2d; color: #cb7e7e; }
-  .footer-line { font-size: 0.8rem; color: #333; margin-top: 3rem; font-weight: 300; letter-spacing: 0.05em; }
+
+  .finale-text {
+    color: var(--text-soft); font-weight: 400;
+    line-height: 1.7; font-size: 1rem; margin-bottom: 1.5rem;
+  }
+
+  .summary-card {
+    background: #fff; border: 2px solid var(--border);
+    border-radius: 18px; padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .summary-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.65rem 0;
+  }
+  .summary-item:not(:last-child) { border-bottom: 1px solid #f0f0f0; }
+  .summary-key { color: var(--text-soft); font-size: 0.85rem; font-weight: 400; }
+  .summary-val { font-weight: 600; font-size: 0.95rem; text-align: right; max-width: 60%; }
+
+  .wa-status {
+    margin-top: 0.75rem; padding: 0.8rem 1.2rem;
+    background: var(--yes-bg); border: 1px solid var(--yes-border);
+    border-radius: 12px; font-size: 0.88rem; color: var(--yes-text);
+    display: none; font-weight: 500;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .wa-status.show { display: block; }
+  .wa-status.error { background: #fff5f5; border-color: #f0c0c0; color: #c44; }
+
+  .footer-line {
+    font-size: 0.78rem; color: #ccc;
+    margin-top: 3rem; font-weight: 400;
+    text-align: center;
+  }
+
   @media (max-width: 480px) {
     h1 { font-size: 1.65rem; }
     .question-title { font-size: 1.3rem; }
-    .container { padding: 1.5rem 1.25rem; }
+    .container { padding: 1.75rem 1.25rem; }
   }
 </style>
 </head>
 <body>
-<div class="glow-orb"></div>
-<div class="nope-toast" id="nope-toast">Netter Versuch 😏</div>
+
+<div class="bg-shape a"></div>
+<div class="bg-shape b"></div>
+<div class="nope-toast" id="nope-toast"></div>
 
 <div class="container">
 
-  <!-- INTRO -->
+  <!-- ✨ INTRO ✨ -->
   <div class="screen active" id="screen-intro">
-    <h1>Hey Luisa 👋</h1>
+    <div class="wave">👋</div>
+    <h1>Hey Luisa!</h1>
     <p class="intro-text">
-      Ich wollte was <span class="hl">Cooles</span> machen, deswegen hier ein kleines Quiz für dich ✨
+      Ich wollte was <strong>Cooles</strong> machen, deswegen hier ein kleines Quiz für dich ✨
       <br><br>
-      Cool, dass wir uns über den Weg gelaufen sind. Du bist mir aufgefallen und deswegen hab ich dich ganz <span class="hl">random</span> direkt nach deinem Insta gefragt 😅
+      Cool, dass wir uns über den Weg gelaufen sind. Du bist mir aufgefallen und deswegen hab ich dich ganz <strong>random</strong> direkt nach deinem Insta gefragt 😅
       <br><br>
-      Und natürlich auch nach <span class="hl">Kaffee trinken</span>, weil ich dich gerne besser kennenlernen würde. Vielleicht matched es ja ✨
+      Und natürlich auch nach <strong>Kaffee trinken</strong>, weil ich dich gerne besser kennenlernen würde. Vielleicht matched es ja 🤞
     </p>
     <button class="btn-start" onclick="startQuiz()">
       <span>Los geht's</span>
@@ -153,178 +308,124 @@
     </button>
   </div>
 
-  <!-- Q1 -->
+  <!-- ☕ FRAGE 1 ☕ -->
   <div class="screen" id="screen-q1">
     <div class="progress"><div class="dot current"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="question-label">Frage 01</div>
-    <div class="question-title">Kaffee oder Matcha?</div>
+    <div class="question-label">Frage 1 von 3</div>
+    <div class="question-title">Kaffee oder Matcha? ☕🍵</div>
     <div class="options">
-      <button class="option-btn" onclick="answer1('Kaffee ☕')"><span class="emoji">☕</span><span>Kaffee</span></button>
-      <button class="option-btn" onclick="answer1('Matcha 🍵')"><span class="emoji">🍵</span><span>Matcha</span></button>
+      <button class="option-btn yes-btn" onclick="answer1('Kaffee ☕')"><span class="emoji">☕</span><span>Kaffee</span></button>
+      <button class="option-btn yes-btn" onclick="answer1('Matcha 🍵')"><span class="emoji">🍵</span><span>Matcha</span></button>
     </div>
   </div>
 
-  <!-- Q2 -->
+  <!-- 🍪 FRAGE 2 🍪 -->
   <div class="screen" id="screen-q2">
     <div class="progress"><div class="dot done"></div><div class="dot current"></div><div class="dot"></div></div>
-    <div class="question-label">Frage 02</div>
+    <div class="question-label">Frage 2 von 3</div>
     <div class="question-title">Magst du Cookies? 🍪</div>
     <div class="options">
-      <button class="option-btn" onclick="answer2(true)"><span class="emoji">😍</span><span>Ja, auf jeden Fall!</span></button>
-      <button class="option-btn dodge-btn" data-dodge="true"><span class="emoji">🙅</span><span>Nein</span></button>
+      <button class="option-btn yes-btn" onclick="answer2(true)"><span class="emoji">😍</span><span>Ja, auf jeden Fall!</span></button>
+      <button class="option-btn dodge-btn" data-dodge="true"><span class="emoji">🙅‍♀️</span><span>Nein</span></button>
     </div>
   </div>
 
-  <!-- Q2a -->
+  <!-- 🍪 FRAGE 2a: Melt Cookie 🍪 -->
   <div class="screen" id="screen-q2a">
     <div class="progress"><div class="dot done"></div><div class="dot current"></div><div class="dot"></div></div>
-    <div class="question-label">Nice! 🍪</div>
-    <div class="question-title">Dann wollen wir zusammen zu <span style="font-weight:600;">Melt Cookie</span> nach dem Kaffee/Matcha?</div>
+    <div class="question-label">Nice! 🎉</div>
+    <div class="question-title">Dann wollen wir zusammen zu <strong>Melt Cookie</strong> nach dem Kaffee/Matcha? 🍪</div>
     <div class="options">
-      <button class="option-btn" onclick="answer2a('Ja, Melt Cookie! 🍪')"><span class="emoji">🙌</span><span>Ja, bin dabei!</span></button>
+      <button class="option-btn yes-btn" onclick="answer2a('Ja, Melt Cookie! 🍪')"><span class="emoji">🙌</span><span>Ja, bin dabei!</span></button>
       <button class="option-btn dodge-btn" data-dodge="true"><span class="emoji">🤷</span><span>Ein anderes Mal</span></button>
     </div>
   </div>
 
-  <!-- Q2b -->
+  <!-- 🍰 FRAGE 2b: Lieblingsnachtisch 🍰 -->
   <div class="screen" id="screen-q2b">
     <div class="progress"><div class="dot done"></div><div class="dot current"></div><div class="dot"></div></div>
-    <div class="question-label">Okay, kein Stress!</div>
-    <div class="question-title">Was ist dann dein Lieblingsnachtisch?</div>
+    <div class="question-label">Okay, kein Stress! 😊</div>
+    <div class="question-title">Was ist dann dein Lieblingsnachtisch? 🍰</div>
     <div class="text-input-wrap visible">
       <input type="text" class="text-input" id="dessert-input" placeholder="z.B. Tiramisu, Eis, Crêpes..." oninput="checkInput('dessert-input','dessert-btn')">
       <button class="btn-next" id="dessert-btn" onclick="submitDessert()">Weiter →</button>
     </div>
   </div>
 
-  <!-- Q3 -->
+  <!-- 📅 FRAGE 3 📅 -->
   <div class="screen" id="screen-q3">
     <div class="progress"><div class="dot done"></div><div class="dot done"></div><div class="dot current"></div></div>
-    <div class="question-label">Frage 03</div>
-    <div class="question-title">Passt Dienstag ab 18 Uhr?<br><span class="sub">Ich kenne da ein paar gute Cafés ☕</span></div>
+    <div class="question-label">Frage 3 von 3</div>
+    <div class="question-title">
+      Passt Dienstag ab 18 Uhr? 📅
+      <span class="sub">Ich kenne da ein paar gute Cafés ☕</span>
+    </div>
     <div class="options">
-      <button class="option-btn" onclick="answer3('Dienstag ab 18 Uhr ✅')"><span class="emoji">✨</span><span>Ja, passt perfekt!</span></button>
-      <button class="option-btn" onclick="showAltTime()"><span class="emoji">📅</span><span>Anderer Termin wäre besser</span></button>
+      <button class="option-btn yes-btn" onclick="answer3('Dienstag ab 18 Uhr ✅')"><span class="emoji">✨</span><span>Ja, passt perfekt!</span></button>
+      <button class="option-btn neutral-btn" onclick="showAltTime()"><span class="emoji">📅</span><span>Anderer Termin wäre besser</span></button>
     </div>
     <div class="alt-time-section" id="alt-time-section">
-      <div class="alt-time-label">Wann passt es dir besser?</div>
+      <div class="alt-time-label">Wann passt es dir besser? 😊</div>
       <input type="text" class="text-input" id="alt-time-input" placeholder="z.B. Mittwoch 19 Uhr, Samstag Nachmittag..." oninput="checkInput('alt-time-input','alt-time-btn')">
       <button class="btn-next" id="alt-time-btn" onclick="submitAltTime()">Weiter →</button>
     </div>
   </div>
 
-  <!-- FINALE -->
+  <!-- 🫶 FINALE 🫶 -->
   <div class="screen" id="screen-finale">
     <div class="finale-emoji">🫶</div>
-    <div class="finale-title">Cool, ich freu mich dich besser kennenzulernen!</div>
+    <div class="finale-title">Cool, ich freu mich dich besser kennenzulernen! 🥰</div>
     <div class="finale-text">Hier nochmal deine Antworten auf einen Blick:</div>
     <div class="summary-card" id="summary-card"></div>
-    <div class="whatsapp-status" id="wa-status"></div>
-    <p style="font-style:italic; font-family:'Playfair Display',serif; color:#fff; font-size:0.95rem; margin-top:1.5rem;">Bis bald ✨</p>
-    <div class="footer-line">made with care 💎</div>
+    <div class="wa-status" id="wa-status"></div>
+    <p style="margin-top:2rem; font-size:1.1rem; text-align:center;">Bis bald ✨☕</p>
+    <div class="footer-line">made with 💛</div>
   </div>
 
 </div>
 
 <script>
-/* ==============================================================
-   ⚙️ KONFIGURATION — HIER DEINE DATEN EINTRAGEN
-   ============================================================== */
-const CONFIG = {
-  // ---- SUPABASE ----
-  supabaseUrl:  'DEINE_SUPABASE_URL',        // z.B. https://xyzabc.supabase.co
-  supabaseKey:  'DEIN_SUPABASE_ANON_KEY',     // den langen anon/public Key
+/* ========================================
+   CONFIG
+   ======================================== */
+const WA_PHONE = '4915679614591';
+const WA_APIKEY = '6360031';
 
-  // ---- CALLMEBOT WHATSAPP ----
-  phone:  '4915679614591',
-  apikey: 'DEIN_CALLMEBOT_API_KEY',
-};
-
-/* ==============================================================
-   SUPABASE HELPER
-   ============================================================== */
-async function supabase(method, body = null, match = null) {
-  const url = new URL(CONFIG.supabaseUrl + '/rest/v1/quiz_sessions');
-  if (match) {
-    Object.entries(match).forEach(([k, v]) => url.searchParams.append(k, v));
-  }
-
-  const headers = {
-    'apikey': CONFIG.supabaseKey,
-    'Authorization': 'Bearer ' + CONFIG.supabaseKey,
-    'Content-Type': 'application/json',
-    'Prefer': method === 'POST' ? 'return=representation' : 'return=minimal',
-  };
-
-  try {
-    const res = await fetch(url.toString(), {
-      method,
-      headers,
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    return res.ok;
-  } catch (e) {
-    console.warn('Supabase Fehler:', e);
-    return false;
-  }
-}
-
-/* ==============================================================
+/* ========================================
    STATE
-   ============================================================== */
+   ======================================== */
 const answers = {};
-const sessionId = 'S_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-let currentStep = 'intro';
-let events = [];
 
-function trackEvent(name, data = {}) {
-  events.push({ event: name, step: currentStep, time: new Date().toISOString(), ...data });
-}
-
-async function saveSession() {
-  const row = {
-    id: sessionId,
-    last_step: currentStep,
-    completed: currentStep === 'finale',
-    drink: answers.drink || null,
-    likes_cookies: answers.likesCookies || null,
-    cookie_answer: answers.cookieAnswer || null,
-    dessert: answers.dessert || null,
-    time_answer: answers.time || null,
-    events: events,
-  };
-
-  // Erst INSERT versuchen, bei Fehler UPDATE
-  const ok = await supabase('POST', row);
-  if (!ok) {
-    // Session existiert schon → UPDATE
-    await supabase('PATCH', row, { id: 'eq.' + sessionId });
-  }
-}
-
-/* ==============================================================
-   WHATSAPP
-   ============================================================== */
+/* ========================================
+   WHATSAPP SENDEN
+   ======================================== */
 async function sendWhatsApp(text) {
-  if (CONFIG.apikey === 'DEIN_CALLMEBOT_API_KEY') return;
   const encoded = encodeURIComponent(text);
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${CONFIG.phone}&text=${encoded}&apikey=${CONFIG.apikey}`;
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${WA_PHONE}&text=${encoded}&apikey=${WA_APIKEY}`;
   try {
     const res = await fetch(url);
     const s = document.getElementById('wa-status');
-    if (res.ok) { s.textContent = '✅ Antworten verschickt!'; s.className = 'whatsapp-status show success'; }
-    else { s.textContent = '⚠️ Senden fehlgeschlagen'; s.className = 'whatsapp-status show error'; }
-  } catch (e) { console.warn('WA Fehler:', e); }
+    if (res.ok) {
+      s.textContent = '✅ Antworten wurden verschickt!';
+      s.className = 'wa-status show';
+    } else {
+      s.textContent = '⚠️ Nachricht konnte nicht gesendet werden';
+      s.className = 'wa-status show error';
+    }
+  } catch (e) {
+    console.warn('WhatsApp Fehler:', e);
+  }
 }
 
-/* ==============================================================
-   DODGE
-   ============================================================== */
+/* ========================================
+   DODGE SYSTEM 😂
+   ======================================== */
 const nopeLines = [
-  'Netter Versuch 😏','Haha nope 😂','Der Button mag dich nicht 🫣',
-  'Falsche Richtung 😜','So einfach nicht! 😄','Nö nö nö 🙃',
-  'Fast! ...nicht 😏','Erwischt! 😂','Versuch\'s nochmal 🤭',
-  'Gibt\'s nicht 💅','Schön wär\'s 🤪','Denkste! 😎',
+  'Netter Versuch 😏', 'Haha nope 😂', 'Der Button mag dich nicht 🫣',
+  'Falsche Richtung 😜', 'So einfach nicht! 😄', 'Nö nö nö 🙃',
+  'Fast! ...nicht 😏', 'Erwischt! 😂', 'Versuch\'s nochmal 🤭',
+  'Gibt\'s nicht 💅', 'Schön wär\'s 🤪', 'Denkste! 😎',
+  'Der rennt vor dir weg 🏃', 'Nicht heute 😌',
 ];
 let toastTimer = null;
 
@@ -338,15 +439,14 @@ function initDodge() {
 
 function dodge(btn) {
   const dir = Math.random() > 0.5 ? 1 : -1;
-  const distX = 50 + Math.random() * 120;
-  const distY = (Math.random() - 0.5) * 60;
+  const distX = 50 + Math.random() * 100;
+  const distY = (Math.random() - 0.5) * 50;
   const rect = btn.getBoundingClientRect();
   let moveX = dir * distX;
   if (rect.left + moveX < 10) moveX = Math.abs(moveX);
   if (rect.left + moveX > window.innerWidth - rect.width - 20) moveX = -Math.abs(moveX);
-  btn.style.transform = `translate(${moveX}px, ${distY}px) rotate(${(Math.random()-0.5)*8}deg)`;
+  btn.style.transform = `translate(${moveX}px, ${distY}px) rotate(${(Math.random()-0.5)*10}deg)`;
   showNope();
-  trackEvent('dodge_attempt', { button: btn.textContent.trim() });
   setTimeout(() => { btn.style.transform = 'translate(0,0) rotate(0deg)'; }, 800);
 }
 
@@ -355,12 +455,12 @@ function showNope() {
   toast.textContent = nopeLines[Math.floor(Math.random() * nopeLines.length)];
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 1100);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1200);
 }
 
-/* ==============================================================
-   NAV
-   ============================================================== */
+/* ========================================
+   NAVIGATION
+   ======================================== */
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const t = document.getElementById(id);
@@ -369,81 +469,73 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function startQuiz() { currentStep = 'q1'; trackEvent('quiz_started'); saveSession(); showScreen('screen-q1'); }
+function startQuiz() { showScreen('screen-q1'); }
 
-function answer1(val) { answers.drink = val; currentStep = 'q2'; trackEvent('answer_q1', { value: val }); saveSession(); showScreen('screen-q2'); }
+function answer1(val) { answers.drink = val; showScreen('screen-q2'); }
 
-function answer2(yes) { answers.likesCookies = yes; currentStep = yes ? 'q2a' : 'q2b'; trackEvent('answer_q2', { value: yes }); saveSession(); showScreen(yes ? 'screen-q2a' : 'screen-q2b'); }
+function answer2(yes) {
+  answers.likesCookies = yes;
+  showScreen(yes ? 'screen-q2a' : 'screen-q2b');
+}
 
-function answer2a(val) { answers.cookieAnswer = val; currentStep = 'q3'; trackEvent('answer_q2a', { value: val }); saveSession(); showScreen('screen-q3'); }
+function answer2a(val) { answers.cookieAnswer = val; showScreen('screen-q3'); }
 
-function checkInput(iid, bid) { document.getElementById(bid).classList.toggle('enabled', document.getElementById(iid).value.trim().length > 0); }
+function checkInput(iid, bid) {
+  document.getElementById(bid).classList.toggle('enabled', document.getElementById(iid).value.trim().length > 0);
+}
 
 function submitDessert() {
   const v = document.getElementById('dessert-input').value.trim();
   if (!v) return;
-  answers.dessert = v; currentStep = 'q3';
-  trackEvent('answer_q2b_dessert', { value: v }); saveSession(); showScreen('screen-q3');
+  answers.dessert = v;
+  showScreen('screen-q3');
 }
 
-function showAltTime() { document.getElementById('alt-time-section').classList.add('visible'); trackEvent('alt_time_opened'); }
+function showAltTime() {
+  document.getElementById('alt-time-section').classList.add('visible');
+}
 
 function submitAltTime() {
   const v = document.getElementById('alt-time-input').value.trim();
   if (!v) return;
-  answers.time = v; currentStep = 'finale';
-  trackEvent('answer_q3', { value: v }); finishQuiz();
+  answers.time = v;
+  finishQuiz();
 }
 
-function answer3(val) { answers.time = val; currentStep = 'finale'; trackEvent('answer_q3', { value: val }); finishQuiz(); }
+function answer3(val) { answers.time = val; finishQuiz(); }
 
 async function finishQuiz() {
-  trackEvent('quiz_completed');
   renderFinale();
   showScreen('screen-finale');
-  await saveSession();
 
-  // WhatsApp senden
+  // WhatsApp Nachricht senden
   const lines = [
-    '📋 *Quiz-Ergebnis!*', '',
+    '📋 *Quiz-Ergebnis von Luisa!*',
+    '',
     `☕ Getränk: ${answers.drink || '—'}`,
-    answers.likesCookies ? `🍪 Cookies: ${answers.cookieAnswer || 'Ja!'}` : `🍰 Nachtisch: ${answers.dessert || '—'}`,
-    `📅 Termin: ${answers.time || '—'}`, '',
+    answers.likesCookies
+      ? `🍪 Melt Cookie: ${answers.cookieAnswer || 'Ja!'}`
+      : `🍰 Lieblingsnachtisch: ${answers.dessert || '—'}`,
+    `📅 Termin: ${answers.time || '—'}`,
+    '',
     `⏰ ${new Date().toLocaleString('de-DE')}`,
   ];
-  sendWhatsApp(lines.join('\n'));
+  await sendWhatsApp(lines.join('\n'));
 }
 
 function renderFinale() {
   const c = document.getElementById('summary-card');
-  let h = row('Getränk', answers.drink);
-  h += answers.likesCookies ? row('Cookies', answers.cookieAnswer || 'Ja! 🍪') : row('Lieblingsnachtisch', answers.dessert || '—');
-  h += row('Wann', answers.time);
+  let h = row('☕ Getränk', answers.drink);
+  h += answers.likesCookies
+    ? row('🍪 Cookies', answers.cookieAnswer || 'Ja!')
+    : row('🍰 Nachtisch', answers.dessert || '—');
+  h += row('📅 Wann', answers.time);
   c.innerHTML = h;
 }
-function row(k, v) { return `<div class="summary-item"><span class="summary-key">${k}</span><span class="summary-val">${v}</span></div>`; }
 
-// Seite geöffnet
-trackEvent('page_opened');
-saveSession();
-
-// Abbruch tracken
-window.addEventListener('beforeunload', () => {
-  if (currentStep !== 'finale') {
-    trackEvent('abandoned');
-    // navigator.sendBeacon für zuverlässiges Senden beim Schließen
-    const row = {
-      id: sessionId, last_step: currentStep, completed: false,
-      drink: answers.drink || null, likes_cookies: answers.likesCookies || null,
-      cookie_answer: answers.cookieAnswer || null, dessert: answers.dessert || null,
-      time_answer: answers.time || null, events: events,
-    };
-    navigator.sendBeacon(
-      CONFIG.supabaseUrl + '/rest/v1/quiz_sessions?on_conflict=id',
-      new Blob([JSON.stringify(row)], { type: 'application/json' })
-    );
-  }
-});
+function row(k, v) {
+  return `<div class="summary-item"><span class="summary-key">${k}</span><span class="summary-val">${v}</span></div>`;
+}
 
 initDodge();
 </script>
