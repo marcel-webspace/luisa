@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Luisa ☕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #050505;
+    --card: #111111;
+    --accent: #ffffff;
+    --accent-glow: #ffffff15;
+    --text: #ffffff;
+    --text-dim: #888888;
+    --border: #222222;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 128px;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .glow-orb {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    top: -150px; right: -150px;
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 14s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-50px, 40px); }
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .intro-text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-dim);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .intro-text .hl {
+    color: #fff;
+    font-weight: 400;
+  }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-start::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .btn-start:hover::before { transform: scaleX(1); }
+  .btn-start:hover { color: #000; }
+  .btn-start span { position: relative; z-index: 1; }
+  .btn-start .arrow { position: relative; z-index: 1; transition: transform 0.3s ease; }
+  .btn-start:hover .arrow { transform: translateX(4px); }
+
+  .question-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  .question-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  .question-title .sub {
+    color: var(--text-dim);
+    font-size: 0.85em;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    overflow: visible;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 1.1rem 1.5rem;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 100%;
+    text-align: left;
+    position: relative;
+  }
+
+  .option-btn .emoji { font-size: 1.3rem; flex-shrink: 0; }
+
+  .option-btn:not(.dodge-btn):hover {
+    border-color: #fff;
+    background: #1a1a1a;
+    transform: translateX(6px);
+  }
+
+  .option-btn:not(.dodge-btn):active {
+    transform: translateX(6px) scale(0.98);
+  }
+
+  /* ===== DODGE ===== */
+  .dodge-btn {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .nope-toast {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: #111;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 0.75rem 1.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+  .nope-toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .text-input-wrap {
+    display: none;
+    margin-top: 1rem;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .text-input-wrap.visible { display: block; }
+
+  .text-input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.3s ease;
+    margin-bottom: 0.5rem;
+  }
+  .text-input:focus { border-color: #fff; }
+  .text-input::placeholder { color: #555; font-weight: 300; }
+
+  .btn-next {
+    margin-top: 0.75rem;
+    background: #fff;
+    border: none;
+    color: #000;
+    padding: 0.85rem 2rem;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .btn-next.enabled { opacity: 1; pointer-events: all; }
+  .btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,255,255,0.1);
+  }
+
+  .progress { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
+  .dot {
+    width: 32px; height: 3px;
+    background: var(--border);
+    transition: background 0.5s ease, width 0.5s ease;
+  }
+  .dot.done { background: #fff; }
+  .dot.current { background: #fff; width: 48px; }
+
+  .finale-emoji {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    animation: celebrate 1s ease-out;
+  }
+
+  @keyframes celebrate {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    50% { transform: scale(1.3) rotate(5deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .finale-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.35;
+    color: #fff;
+  }
+
+  .finale-text {
+    color: var(--text-dim);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+  }
+
+  .summary-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+  }
+  .summary-item:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .summary-key { color: var(--text-dim); font-size: 0.85rem; font-weight: 300; }
+  .summary-val { color: #fff; font-weight: 500; font-size: 0.95rem; text-align: right; max-width: 60%; }
+
+  .alt-time-section {
+    display: none;
+    margin-top: 1.25rem;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .alt-time-section.visible { display: block; }
+
+  .alt-time-label {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+  }
+
+  .footer-line {
+    font-size: 0.8rem;
+    color: #333;
+    margin-top: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 1.65rem; }
+    .question-title { font-size: 1.3rem; }
+    .container { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb"></div>
+<div class="nope-toast" id="nope-toast">Netter Versuch 😏</div>
+
+<div class="container">
+
+  <!-- ========== INTRO ========== -->
+  <div class="screen active" id="screen-intro">
+    <h1>Hey Luisa 👋</h1>
+    <p class="intro-text">
+      Ich wollte was <span class="hl">Cooles</span> machen, deswegen hier ein kleines Quiz für dich ✨
+      <br><br>
+      Cool, dass wir uns über den Weg gelaufen sind. Du bist mir aufgefallen und deswegen hab ich dich ganz <span class="hl">random</span> direkt nach deinem Insta gefragt 😅
+      <br><br>
+      Und natürlich auch nach <span class="hl">Kaffee trinken</span>, weil ich dich gerne besser kennenlernen würde. Vielleicht matched es ja ✨
+    </p>
+    <button class="btn-start" onclick="startQuiz()">
+      <span>Los geht's</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- ========== Q1: Kaffee oder Matcha ========== -->
+  <div class="screen" id="screen-q1">
+    <div class="progress">
+      <div class="dot current"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="question-label">Frage 01</div>
+    <div class="question-title">Kaffee oder Matcha?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer1('Kaffee ☕')">
+        <span class="emoji">☕</span><span>Kaffee</span>
+      </button>
+      <button class="option-btn" onclick="answer1('Matcha 🍵')">
+        <span class="emoji">🍵</span><span>Matcha</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== Q2: Cookies ========== -->
+  <div class="screen" id="screen-q2">
+    <div class="progress">
+      <div class="dot done"></div><div class="dot current"></div><div class="dot"></div>
+    </div>
+    <div class="question-label">Frage 02</div>
+    <div class="question-title">Magst du Cookies? 🍪</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer2(true)">
+        <span class="emoji">😍</span><span>Ja, auf jeden Fall!</span>
+      </button>
+      <button class="option-btn dodge-btn" data-dodge="true">
+        <span class="emoji">🙅</span><span>Nein</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== Q2a: Melt Cookie ========== -->
+  <div class="screen" id="screen-q2a">
+    <div class="progress">
+      <div class="dot done"></div><div class="dot current"></div><div class="dot"></div>
+    </div>
+    <div class="question-label">Nice! 🍪</div>
+    <div class="question-title">Dann wollen wir zusammen zu <span style="color:#fff; font-weight:600;">Melt Cookie</span> nach dem Kaffee/Matcha?</div>
+    <div class="options">
+      <button class="option-btn" onclick="answer2a('Ja, Melt Cookie! 🍪')">
+        <span class="emoji">🙌</span><span>Ja, bin dabei!</span>
+      </button>
+      <button class="option-btn dodge-btn" data-dodge="true">
+        <span class="emoji">🤷</span><span>Ein anderes Mal</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== Q2b: Lieblingsnachtisch ========== -->
+  <div class="screen" id="screen-q2b">
+    <div class="progress">
+      <div class="dot done"></div><div class="dot current"></div><div class="dot"></div>
+    </div>
+    <div class="question-label">Okay, kein Stress!</div>
+    <div class="question-title">Was ist dann dein Lieblingsnachtisch?</div>
+    <div class="text-input-wrap visible">
+      <input type="text" class="text-input" id="dessert-input" placeholder="z.B. Tiramisu, Eis, Crêpes..." oninput="checkInput('dessert-input','dessert-btn')">
+      <button class="btn-next" id="dessert-btn" onclick="submitDessert()">Weiter →</button>
+    </div>
+  </div>
+
+  <!-- ========== Q3: Termin ========== -->
+  <div class="screen" id="screen-q3">
+    <div class="progress">
+      <div class="dot done"></div><div class="dot done"></div><div class="dot current"></div>
+    </div>
+    <div class="question-label">Frage 03</div>
+    <div class="question-title">Passt Dienstag ab 18 Uhr?<br><span class="sub">Ich kenne da ein paar gute Cafés ☕</span></div>
+    <div class="options">
+      <button class="option-btn" onclick="answer3('Dienstag ab 18 Uhr ✅')">
+        <span class="emoji">✨</span><span>Ja, passt perfekt!</span>
+      </button>
+      <button class="option-btn" onclick="showAltTime()">
+        <span class="emoji">📅</span><span>Anderer Termin wäre besser</span>
+      </button>
+    </div>
+    <div class="alt-time-section" id="alt-time-section">
+      <div class="alt-time-label">Wann passt es dir besser?</div>
+      <input type="text" class="text-input" id="alt-time-input" placeholder="z.B. Mittwoch 19 Uhr, Samstag Nachmittag..." oninput="checkInput('alt-time-input','alt-time-btn')">
+      <button class="btn-next" id="alt-time-btn" onclick="submitAltTime()">Weiter →</button>
+    </div>
+  </div>
+
+  <!-- ========== FINALE ========== -->
+  <div class="screen" id="screen-finale">
+    <div class="finale-emoji">🫶</div>
+    <div class="finale-title">Cool, ich freu mich dich besser kennenzulernen!</div>
+    <div class="finale-text">Hier nochmal deine Antworten auf einen Blick:</div>
+    <div class="summary-card" id="summary-card"></div>
+    <p style="font-style:italic; font-family:'Playfair Display',serif; color:#fff; font-size:0.95rem; margin-top:1.5rem;">
+      Bis bald ✨
+    </p>
+    <div class="footer-line">made with care 💎</div>
+  </div>
+
+</div>
+
+<script>
+const answers = {};
+
+const nopeLines = [
+  'Netter Versuch 😏',
+  'Haha nope 😂',
+  'Der Button mag dich nicht 🫣',
+  'Falsche Richtung 😜',
+  'So einfach nicht! 😄',
+  'Nö nö nö 🙃',
+  'Fast! ...nicht 😏',
+  'Erwischt! 😂',
+  'Versuch\'s nochmal 🤭',
+  'Gibt\'s nicht 💅',
+  'Schön wär\'s 🤪',
+  'Denkste! 😎',
+];
+
+let toastTimer = null;
+
+/* ===== DODGE ===== */
+function initDodge() {
+  document.querySelectorAll('.dodge-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', () => dodge(btn));
+    btn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      dodge(btn);
+    }, { passive: false });
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+  });
+}
+
+function dodge(btn) {
+  const dir = Math.random() > 0.5 ? 1 : -1;
+  const distX = 50 + Math.random() * 120;
+  const distY = (Math.random() - 0.5) * 60;
+
+  const rect = btn.getBoundingClientRect();
+  const maxRight = window.innerWidth - rect.width - 20;
+
+  let moveX = dir * distX;
+  if (rect.left + moveX < 10) moveX = Math.abs(moveX);
+  if (rect.left + moveX > maxRight) moveX = -Math.abs(moveX);
+
+  btn.style.transform = `translate(${moveX}px, ${distY}px) rotate(${(Math.random()-0.5)*8}deg)`;
+  showNope();
+
+  setTimeout(() => {
+    btn.style.transform = 'translate(0, 0) rotate(0deg)';
+  }, 800);
+}
+
+function showNope() {
+  const toast = document.getElementById('nope-toast');
+  toast.textContent = nopeLines[Math.floor(Math.random() * nopeLines.length)];
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1100);
+}
+
+/* ===== NAV ===== */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const t = document.getElementById(id);
+  void t.offsetWidth;
+  t.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startQuiz() { showScreen('screen-q1'); }
+
+function answer1(val) {
+  answers.drink = val;
+  showScreen('screen-q2');
+}
+
+function answer2(yes) {
+  answers.likesCookies = yes;
+  showScreen(yes ? 'screen-q2a' : 'screen-q2b');
+}
+
+function answer2a(val) {
+  answers.cookieAnswer = val;
+  showScreen('screen-q3');
+}
+
+function checkInput(inputId, btnId) {
+  const v = document.getElementById(inputId).value.trim();
+  document.getElementById(btnId).classList.toggle('enabled', v.length > 0);
+}
+
+function submitDessert() {
+  const v = document.getElementById('dessert-input').value.trim();
+  if (!v) return;
+  answers.dessert = v;
+  showScreen('screen-q3');
+}
+
+function showAltTime() {
+  document.getElementById('alt-time-section').classList.add('visible');
+}
+
+function submitAltTime() {
+  const v = document.getElementById('alt-time-input').value.trim();
+  if (!v) return;
+  answers.time = v;
+  renderFinale();
+  showScreen('screen-finale');
+}
+
+function answer3(val) {
+  answers.time = val;
+  renderFinale();
+  showScreen('screen-finale');
+}
+
+function renderFinale() {
+  const c = document.getElementById('summary-card');
+  let h = row('Getränk', answers.drink);
+  h += answers.likesCookies
+    ? row('Cookies', answers.cookieAnswer || 'Ja! 🍪')
+    : row('Lieblingsnachtisch', answers.dessert || '—');
+  h += row('Wann', answers.time);
+  c.innerHTML = h;
+}
+
+function row(k, v) {
+  return `<div class="summary-item"><span class="summary-key">${k}</span><span class="summary-val">${v}</span></div>`;
+}
+
+initDodge();
+</script>
+
+</body>
+</html>
